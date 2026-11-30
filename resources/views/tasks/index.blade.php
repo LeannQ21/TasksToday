@@ -1,46 +1,91 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Pastry Tasks</title>
-</head>
-<body>
-    <h1>All Pastry Tasks</h1>
+@extends('layout')
 
-    <nav>
-        <a href="{{ route('home') }}">Welcome</a> |
-        <a href="{{ route('tasks.index') }}">All Tasks</a> |
-        <a href="{{ route('profile') }}">Profile</a> |
-        <a href="{{ route('about') }}">About</a>
-    </nav>
+@section('title', 'All Pastry Tasks')
 
-    <br>
+@section('content')
+    <div class="page-heading">
+        <h1>All Pastry Tasks</h1>
+        <p>Keep every sweet task organized and ready for the day.</p>
+    </div>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Task</th>
-                <th>Status</th>
-                <th>Date</th>
-            </tr>
-        </thead>
+    <div class="content-card">
+        @if (session('success'))
+            <div class="success-message">
+                {{ session('success') }}
+            </div>
+        @endif
 
-        <tbody>
-            @forelse ($tasks as $task)
+        @auth
+            <p>
+                <a href="{{ route('tasks.create') }}" class="button">
+                    Create New Task
+                </a>
+            </p>
+        @else
+            <p>
+                <a href="{{ route('login') }}">Log in to manage tasks</a>
+            </p>
+        @endauth
+
+        <table>
+            <thead>
                 <tr>
-                    <td>{{ $task->id }}</td>
-                    <td>{{ $task->title }}</td>
-                    <td>{{ ucfirst($task->status) }}</td>
-                    <td>{{ $task->task_date }}</td>
+                    <th>ID</th>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th>Date</th>
+
+                    @auth
+                        <th>Actions</th>
+                    @endauth
                 </tr>
-            @empty
-                <tr>
-                    <td colspan="4">No tasks found.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
-</body>
-</html>
+            </thead>
+
+            <tbody>
+                @forelse ($tasks as $task)
+                    <tr>
+                        <td>{{ $task->id }}</td>
+
+                        <td>
+                            <a href="{{ route('tasks.show', $task) }}">
+                                {{ $task->title }}
+                            </a>
+                        </td>
+
+                        <td>{{ ucfirst($task->status) }}</td>
+                        <td>{{ $task->task_date }}</td>
+
+                        @auth
+                            <td>
+                                <div class="actions">
+                                    <a href="{{ route('tasks.edit', $task) }}">
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        method="POST"
+                                        action="{{ route('tasks.destroy', $task) }}"
+                                        onsubmit="return confirm('Archive this task?');"
+                                    >
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit" class="button">
+                                            Archive
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        @endauth
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="{{ auth()->check() ? 5 : 4 }}">
+                            No tasks found.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+@endsection

@@ -1,29 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About</title>
-</head>
-<body>
-    <h1>About the Developer</h1>
+@extends('layout')
 
-    <nav>
-        <a href="{{ route('home') }}">Welcome</a> |
-        <a href="{{ route('tasks.index') }}">All Tasks</a> |
-        <a href="{{ route('profile') }}">Profile</a> |
-        <a href="{{ route('about') }}">About</a>
-    </nav>
+@section('title', 'About Sweet Tasks')
 
-    <br>
+@section('content')
+    <div class="page-heading">
+        <h1>About Sweet Tasks</h1>
+        <p>A simple place to organize productive pastry days.</p>
+    </div>
 
-    <p>
-        This Tasks for Today Management System was developed by
-        Leann Marie Querubin.
-    </p>
+    <div class="content-card">
+        <p>
+            Sweet Tasks is a Tasks for Today Management System developed by
+            Leann Marie Querubin.
+        </p>
 
-    <p>
-        The system helps organize daily activities for a small pastry business.
-    </p>
-</body>
-</html>
+        <p>
+            The system helps organize daily activities for a small pastry
+            business, from preparing ingredients to completing customer orders.
+        </p>
+
+        <p>
+            Every task is kept in one place so the bakery team can focus on
+            creating something delicious.
+        </p>
+    </div>
+@endsection

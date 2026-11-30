@@ -10,5 +10,6 @@ class Task extends Model
         'title',
         'status',
         'task_date',
+        'is_archived',
     ];
 }

@@ -1,29 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Today's Pastry Tasks</title>
-</head>
-<body>
-    <h1>Today's Pastry Tasks</h1>
+@extends('layout')
 
-    <nav>
-        <a href="{{ route('home') }}">Welcome</a> |
-        <a href="{{ route('tasks.index') }}">All Tasks</a> |
-        <a href="{{ route('profile') }}">Profile</a> |
-        <a href="{{ route('about') }}">About</a>
-    </nav>
+@section('title', "Today's Pastry Tasks")
 
-    <br>
+@section('content')
+    <div class="page-heading">
+        <h1>Today's Pastry Tasks</h1>
+        <p>A fresh list of everything that needs to be prepared today.</p>
+    </div>
 
-    @forelse ($tasks as $task)
-        <p>
-            <strong>{{ $task->title }}</strong>
-            - {{ ucfirst($task->status) }}
-        </p>
-    @empty
-        <p>No pastry tasks scheduled for today.</p>
-    @endforelse
-</body>
-</html>
+    <div class="content-card">
+        @forelse ($tasks as $task)
+            <div>
+                <h2>
+                    <a href="{{ route('tasks.show', $task) }}">
+                        {{ $task->title }}
+                    </a>
+                </h2>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ ucfirst($task->status) }}
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ $task->task_date }}
+                </p>
+            </div>
+
+            @if (!$loop->last)
+                <hr>
+            @endif
+        @empty
+            <p>No pastry tasks scheduled for today.</p>
+        @endforelse
+    </div>
+@endsection
